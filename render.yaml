@@ -1,0 +1,18 @@
+services:
+  - type: web
+    name: reposcan-roadmap
+    runtime: python
+    plan: free
+    buildCommand: pip install -r requirements.txt
+    startCommand: uvicorn app.main:app --host 0.0.0.0 --port $PORT
+    envVars:
+      - key: GROQ_API_KEY
+        sync: false
+      - key: GROQ_MODEL
+        value: llama-3.3-70b-versatile
+      - key: MONGODB_URI
+        sync: false
+      - key: MONGODB_DB
+        value: codeatlas
+      - key: GITHUB_TOKEN
+        sync: false

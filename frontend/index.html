@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>RepoScan Roadmap — GitHub Repo &amp; Career Prep AI</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+  <link rel="stylesheet" href="/static/styles.css" />
+</head>
+<body class="bg-slate-950 text-slate-100 min-h-screen antialiased">
+  <header class="border-b border-slate-800 bg-slate-900/80 backdrop-blur sticky top-0 z-20">
+    <div class="max-w-7xl mx-auto px-6 py-4 flex flex-wrap items-center justify-between gap-4">
+      <div class="flex items-center gap-3">
+        <div class="w-9 h-9 rounded-lg bg-indigo-500/20 border border-indigo-400/40 flex items-center justify-center text-indigo-300 font-bold">RS</div>
+        <div>
+          <h1 class="text-lg font-semibold tracking-tight">RepoScan Roadmap</h1>
+          <p class="text-xs text-slate-400">GitHub Repo Visualizer, API Finder &amp; Career Prep AI</p>
+        </div>
+      </div>
+      <div id="statusBadge" class="text-xs px-3 py-1.5 rounded-full bg-slate-800 border border-slate-700 text-slate-300">
+        Checking backend status...
+      </div>
+    </div>
+  </header>
+
+  <main class="max-w-7xl mx-auto px-6 py-8 grid grid-cols-1 lg:grid-cols-12 gap-6">
+    <!-- Left Column: Controls -->
+    <section class="lg:col-span-4 space-y-6">
+      <div class="bg-slate-900 border border-slate-800 rounded-2xl p-5 space-y-4">
+        <h2 class="text-base font-semibold text-indigo-300">1. GitHub Repo Visualizer &amp; Endpoint Finder</h2>
+        <div class="space-y-2">
+          <label class="text-xs text-slate-400">Public GitHub Repo URL or owner/repo</label>
+          <input id="repoInput" type="text" placeholder="e.g. tiangolo/fastapi"
+            class="w-full px-3.5 py-2.5 rounded-xl bg-slate-950 border border-slate-700 text-sm focus:outline-none focus:border-indigo-500" />
+        </div>
+        <div class="flex gap-2">
+          <button id="analyzeRepoBtn"
+            class="flex-1 py-2.5 px-4 rounded-xl bg-indigo-600 hover:bg-indigo-500 font-medium text-sm transition">
+            Analyze Repo
+          </button>
+          <button id="sampleRepoBtn"
+            class="py-2.5 px-3.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-sm text-slate-200 transition">
+            Sample
+          </button>
+        </div>
+      </div>
+
+      <div class="bg-slate-900 border border-slate-800 rounded-2xl p-5 space-y-4">
+        <h2 class="text-base font-semibold text-emerald-300">2. Role Roadmap &amp; Interview Prep</h2>
+        <div class="space-y-3">
+          <div>
+            <label class="text-xs text-slate-400">Target Role</label>
+            <input id="roleInput" type="text" value="Backend AI Engineer"
+              class="w-full mt-1 px-3.5 py-2 rounded-xl bg-slate-950 border border-slate-700 text-sm focus:outline-none focus:border-emerald-500" />
+          </div>
+          <div class="grid grid-cols-2 gap-3">
+            <div>
+              <label class="text-xs text-slate-400">Experience</label>
+              <select id="expInput"
+                class="w-full mt-1 px-3 py-2 rounded-xl bg-slate-950 border border-slate-700 text-sm">
+                <option>Entry / Junior</option>
+                <option selected>Intermediate</option>
+                <option>Senior</option>
+              </select>
+            </div>
+            <div>
+              <label class="text-xs text-slate-400">Hours / Week</label>
+              <input id="hoursInput" type="number" value="12" min="2" max="60"
+                class="w-full mt-1 px-3 py-2 rounded-xl bg-slate-950 border border-slate-700 text-sm" />
+            </div>
+          </div>
+          <div>
+            <label class="text-xs text-slate-400">Current Skills (comma-separated)</label>
+            <input id="skillsInput" type="text" value="Python, FastAPI, SQL"
+              class="w-full mt-1 px-3.5 py-2 rounded-xl bg-slate-950 border border-slate-700 text-sm" />
+          </div>
+          <button id="generateRoadmapBtn"
+            class="w-full py-2.5 px-4 rounded-xl bg-emerald-600 hover:bg-emerald-500 font-medium text-sm transition">
+            Generate LangGraph Roadmap
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Right Column: Results -->
+    <section class="lg:col-span-8 space-y-6">
+      <!-- Repo Analysis Panel -->
+      <div class="bg-slate-900 border border-slate-800 rounded-2xl p-6 space-y-5">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <h2 class="text-base font-semibold">Repository Architecture &amp; Detected Endpoints</h2>
+          <span id="repoMeta" class="text-xs text-slate-400">Run an analysis or click Sample</span>
+        </div>
+
+        <div id="langBadges" class="flex flex-wrap gap-2"></div>
+
+        <div class="grid grid-cols-1 xl:grid-cols-2 gap-4">
+          <div class="bg-slate-950 border border-slate-800 rounded-xl p-4 overflow-auto max-h-80">
+            <h3 class="text-xs font-semibold uppercase tracking-wider text-slate-400 mb-3">Structure Graph</h3>
+            <div id="mermaidBox" class="text-xs text-slate-400">No repository analyzed yet.</div>
+          </div>
+
+          <div class="bg-slate-950 border border-slate-800 rounded-xl p-4 overflow-auto max-h-80">
+            <h3 class="text-xs font-semibold uppercase tracking-wider text-slate-400 mb-3">Detected API Endpoints</h3>
+            <div id="endpointsBox" class="space-y-2 text-xs text-slate-400">No endpoints scanned yet.</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Roadmap Panel -->
+      <div class="bg-slate-900 border border-slate-800 rounded-2xl p-6 space-y-5">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <h2 class="text-base font-semibold">Personalized Roadmap &amp; Interview Bank</h2>
+          <span id="roadmapMode" class="text-xs px-2.5 py-1 rounded-full bg-slate-800 text-slate-400">Idle</span>
+        </div>
+        <div id="roadmapOutput" class="text-sm text-slate-400">
+          Click <strong>Generate LangGraph Roadmap</strong> to create a phased study plan and technical interview questions.
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>
